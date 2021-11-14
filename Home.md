@@ -18,3 +18,21 @@ _in addition to PointPos._
 >                 start   = 1,
 >                 end     = 2,
 >                 mid     = 3 }
+
+### Issues
+The Issue:
+
+    Traceback (most recent call last):
+      File "/home/mac/SharedData/FC_common/coed.FCMacro.py", line 25, in <module>
+        from co_lib.co_base.co_cmn import wait_cursor, ObjType
+      File "/home/mac/SharedData/FC_common/co_lib/co_base/co_cmn.py", line 27, in <module>
+        from co_lib.co_base.co_config import CfgFonts, CfgColors
+      File "/home/mac/SharedData/FC_common/co_lib/co_base/co_config.py", line 25, in <module>
+        from .co_logger import xp, xps, flow, _cf
+    <class 'SyntaxError'>: annotated name '__perf_start' can't be global (co_logger.py, line 334)
+
+https://stackoverflow.com/questions/675 ... -be-global   
+
+My FC 0.19 did come with python 3.8.6, so that was the base I used.
+I noticed that you are using python 3.7.3
+Looks like my version is tolerating this issue. But since annotations are not vital they can be removed.
